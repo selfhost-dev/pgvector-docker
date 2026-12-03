@@ -1,0 +1,14 @@
+dockerfile_build_seconds=11
+dockerfile_image_size_mb=641
+postgres18_trixie_size_mb=638
+pgvector_pg18_trixie_size_mb=645
+dockerfile_pgvector_pkg=0.8.7-2.pgdg13+1
+ Container compose-db-1 Healthy 
+0.8.7
+2GB
+1GB
+shm             4.0G  1.1M  4.0G   1% /dev/shm
+ Container compose-db-1 Healthy 
+after_recreate_rows=1
+LISTEN 0      4096       127.0.0.1:5432      0.0.0.0:*    users:(("docker-proxy",pid=22988,fd=8))                
+compose_ok

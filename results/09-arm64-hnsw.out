@@ -1,0 +1,19 @@
+aarch64
+CREATE EXTENSION
+CREATE TABLE
+INSERT 0 20000
+Timing is on.
+CREATE INDEX
+Time: 45340.855 ms (00:45.341)
+                     QUERY PLAN                      
+-----------------------------------------------------
+ Limit
+   InitPlan 1
+     ->  Seq Scan on items items_1
+           Disabled: true
+           Filter: (id = 1)
+   ->  Index Scan using items_embedding_idx on items
+         Order By: (embedding <=> (InitPlan 1).col1)
+(7 rows)
+
+Time: 1.970 ms

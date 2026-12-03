@@ -1,0 +1,45 @@
+# pgvector on Postgres 18 (for 17 or older, mount the volume at /var/lib/postgresql/data instead).
+#
+# Before the first start, create the password file next to this file (it is in .gitignore):
+#   cd compose
+#   openssl rand -base64 32 > pg_password.txt && chmod 600 pg_password.txt
+#   docker compose up -d --wait
+#
+# Memory: sized for a host with 8 GB of RAM and a large HNSW build (500K x 1536 vectors).
+# On a smaller host, lower shm_size, maintenance_work_mem and mem_limit together.
+# If you raise maintenance_work_mem or shm_size, raise mem_limit too.
+# Keep shm_size above maintenance_work_mem, or a parallel index build fails with
+# "could not resize shared memory segment". Shared memory counts against mem_limit.
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    restart: unless-stopped
+    shm_size: 4g
+    mem_limit: 6g
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets:
+      - pg_password
+    command:
+      - postgres
+      - -c
+      - shared_buffers=1GB
+      - -c
+      - maintenance_work_mem=2GB
+      - -c
+      - max_parallel_maintenance_workers=3
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+secrets:
+  pg_password:
+    file: ./pg_password.txt
+volumes:
+  pgdata:

@@ -1,0 +1,8 @@
+$ time docker exec hn pg_dump -U postgres -Fc -d postgres > items.dump
+dump_seconds=548.121222886
+dump_size=3.3G
+$ time docker exec -i rs pg_restore -U postgres -d postgres < items.dump
+restore_seconds=359.044582994
+500000|0.8.7|1
+
+[exited with code 0]

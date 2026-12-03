@@ -1,0 +1,54 @@
+######## pg18 ########
+$ docker image inspect --format {{.Config.Volumes}} / PGDATA
+
+Error response from daemon: No such image: pgvector/pgvector:0.8.7-pg18
+Unable to find image 'pgvector/pgvector:0.8.7-pg18' locally
+0.8.7-pg18: Pulling from pgvector/pgvector
+Digest: sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782
+Status: Downloaded newer image for pgvector/pgvector:0.8.7-pg18
+PGDATA=/var/lib/postgresql/18/docker
+== OLD mount: -v old18:/var/lib/postgresql/data ==
+$ docker ps -a status:
+Exited (1) 7 seconds ago
+$ docker logs (last 8 lines):
+
+       The suggested container configuration for 18+ is to place a single mount
+       at /var/lib/postgresql which will then place PostgreSQL data in a
+       subdirectory, allowing usage of "pg_upgrade --link" without mount point
+       boundary issues.
+
+       See https://github.com/docker-library/postgres/issues/37 for a (long)
+       discussion around this process, and suggestions for how to do so.
+== NEW mount: -v new18:/var/lib/postgresql ==
+PGDATA=/var/lib/postgresql/18/docker
+18
+$ after recreate: SELECT count(*) FROM items
+1
+######## pg19 ########
+$ docker image inspect --format {{.Config.Volumes}} / PGDATA
+
+Error response from daemon: No such image: pgvector/pgvector:0.8.7-pg19
+Unable to find image 'pgvector/pgvector:0.8.7-pg19' locally
+0.8.7-pg19: Pulling from pgvector/pgvector
+Digest: sha256:89879f41d564f67b0c1462a491d16fcbc6de39ac10db17e7a4bba2138a5e0ba5
+Status: Downloaded newer image for pgvector/pgvector:0.8.7-pg19
+PGDATA=/var/lib/postgresql/19/docker
+== OLD mount: -v old19:/var/lib/postgresql/data ==
+$ docker ps -a status:
+Exited (1) 7 seconds ago
+$ docker logs (last 8 lines):
+
+       The suggested container configuration for 18+ is to place a single mount
+       at /var/lib/postgresql which will then place PostgreSQL data in a
+       subdirectory, allowing usage of "pg_upgrade --link" without mount point
+       boundary issues.
+
+       See https://github.com/docker-library/postgres/issues/37 for a (long)
+       discussion around this process, and suggestions for how to do so.
+== NEW mount: -v new19:/var/lib/postgresql ==
+PGDATA=/var/lib/postgresql/19/docker
+19
+$ after recreate: SELECT count(*) FROM items
+1
+$ dangling anonymous volumes left:
+6

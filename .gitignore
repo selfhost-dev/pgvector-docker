@@ -1,0 +1,8 @@
+# The Compose secret: the Postgres superuser password. Never commit it.
+pg_password.txt
+compose/pg_password.txt
+.env
+*.env
+# Files the test scripts write (logs, the 3.3 GB dump).
+work/
+*.dump

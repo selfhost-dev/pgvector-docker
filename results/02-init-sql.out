@@ -1,0 +1,19 @@
+== (a) no CREATE EXTENSION ==
+Unable to find image 'pgvector/pgvector:0.8.7-pg17' locally
+0.8.7-pg17: Pulling from pgvector/pgvector
+Digest: sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+Status: Downloaded newer image for pgvector/pgvector:0.8.7-pg17
+$ psql -c "CREATE TABLE items (id bigserial, embedding vector(3))"
+ERROR:  type "vector" does not exist
+LINE 1: CREATE TABLE items (id bigserial, embedding vector(3))
+                                                    ^
+== (b) add init.sql AFTER first start, restart on same volume ==
+$ docker logs t2 | grep -i -E "initdb|Skipping|init.sql"
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+$ SELECT extversion FROM pg_extension WHERE extname = vector
+NOT INSTALLED
+== (c) same init.sql on an EMPTY volume ==
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/init.sql
+0.8.7
+$ psql -d template1 / new db check: extension is per database
+NOT INSTALLED in app2

@@ -1,0 +1,63 @@
+shm             4.0G  1.1M  4.0G   1% /dev/shm
+=== maintenance_work_mem=4GB max_parallel_maintenance_workers=3 start=2026-12-03T06:51:08Z
+NOTICE:  index "items_hnsw" does not exist, skipping
+DROP INDEX
+Timing is on.
+SET
+Time: 0.123 ms
+SET
+Time: 0.060 ms
+SET
+Time: 0.069 ms
+CREATE INDEX
+Time: 346697.026 ms (05:46.697)
+ index_size 
+------------
+ 3906 MB
+(1 row)
+
+Time: 5.162 ms
+mem_after=1.231GiB / 7.564GiB
+=== maintenance_work_mem=1GB max_parallel_maintenance_workers=3 start=2026-12-03T06:56:56Z
+DROP INDEX
+Timing is on.
+SET
+Time: 0.168 ms
+SET
+Time: 0.056 ms
+SET
+Time: 0.082 ms
+NOTICE:  hnsw graph no longer fits into maintenance_work_mem after 156684 tuples
+DETAIL:  Building will take significantly more time.
+HINT:  Increase maintenance_work_mem to speed up builds.
+CREATE INDEX
+Time: 1091694.691 ms (18:11.695)
+ index_size 
+------------
+ 3906 MB
+(1 row)
+
+Time: 3.740 ms
+mem_after=3.424GiB / 7.564GiB
+=== maintenance_work_mem=64MB max_parallel_maintenance_workers=2 start=2026-12-03T07:15:09Z
+DROP INDEX
+Timing is on.
+SET
+Time: 0.171 ms
+SET
+Time: 0.049 ms
+SET
+NOTICE:  hnsw graph no longer fits into maintenance_work_mem after 9218 tuples
+DETAIL:  Building will take significantly more time.
+HINT:  Increase maintenance_work_mem to speed up builds.
+Time: 0.063 ms
+CREATE INDEX
+Time: 1773925.617 ms (29:33.926)
+ index_size 
+------------
+ 3906 MB
+(1 row)
+
+Time: 4.132 ms
+mem_after=3.681GiB / 7.564GiB
+ALL DONE 2026-12-03T07:44:46Z

@@ -1,0 +1,7 @@
+tag	digest	pgvector	postgres	os	size_mb	started
+pgvector/pgvector:pg14	sha256:191aad5c6a538ab0d596b8bc43e15a10f447a4788b274b7f680399ad9c4028d9	0.8.7	14.25 (Debian 14.25-1.pgdg12+1)	bookworm	604	yes
+pgvector/pgvector:pg15	sha256:e0b617fffc06dd37323ee99873c7a8683f19f1dce34633670262b0113ce32638	0.8.7	15.20 (Debian 15.20-1.pgdg12+1)	bookworm	608	yes
+pgvector/pgvector:pg16	sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f	0.8.7	16.16 (Debian 16.16-1.pgdg12+1)	bookworm	616	yes
+pgvector/pgvector:pg17	sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd	0.8.7	17.12 (Debian 17.12-1.pgdg12+1)	bookworm	622	yes
+pgvector/pgvector:pg18	sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782	0.8.7	18.7 (Debian 18.7-1.pgdg12+2)	bookworm	626	yes
+pgvector/pgvector:pg19	sha256:89879f41d564f67b0c1462a491d16fcbc6de39ac10db17e7a4bba2138a5e0ba5	0.8.7	19.0 (Debian 19.0-1.pgdg12+1)	bookworm	631	yes

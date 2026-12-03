@@ -1,0 +1,39 @@
+$ docker run --memory=2g --shm-size=4g ... ; SET maintenance_work_mem=3GB; CREATE INDEX ... USING hnsw
+DROP INDEX
+Timing is on.
+SET
+Time: 0.183 ms
+SET
+Time: 0.054 ms
+SET
+Time: 0.093 ms
+WARNING:  terminating connection because of crash of another server process
+DETAIL:  The postmaster has commanded this server process to roll back the current transaction and exit, because another server process exited abnormally and possibly corrupted shared memory.
+HINT:  In a moment you should be able to reconnect to the database and repeat your command.
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+connection to server was lost
+== container state ==
+status=running oomkilled=true restarts=0
+== postgres log (OOM lines) ==
+2026-12-03 08:02:54.846 UTC [35] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-03 08:02:55.871 UTC [42] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-03 08:02:56.972 UTC [50] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-03 08:02:57.520 UTC [33] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-03 08:02:58.090 UTC [57] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-03 08:03:03.394 UTC [1] LOG:  checkpointer process (PID 33) was terminated by signal 9: Killed
+2026-12-03 08:03:03.701 UTC [1] LOG:  all server processes terminated; reinitializing
+== kernel ==
+[ 4883.635630]  oom_kill_process+0x118/0x280
+[ 4883.635963] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[ 4883.636016] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=docker-1db3bc97107d615a798b2f28f4cad053774d5d3bc5583b161999fa850fe92a84.scope,mems_allowed=0,oom_memcg=/system.slice/docker-1db3bc97107d615a798b2f28f4cad053774d5d3bc5583b161999fa850fe92a84.scope,task_memcg=/system.slice/docker-1db3bc97107d615a798b2f28f4cad053774d5d3bc5583b161999fa850fe92a84.scope,task=postgres,pid=21606,uid=999
+[ 4883.636043] Memory cgroup out of memory: Killed process 21606 (postgres) total-vm:639488kB, anon-rss:2788kB, file-rss:4608kB, shmem-rss:531712kB, UID:999 pgtables:1200kB oom_score_adj:0
+/var/run/postgresql:5432 - accepting connections
+1
+shm             4.0G  1.1M  4.0G   1% /dev/shm
+39.5MiB / 2GiB
+2026-12-03 08:03:03.925 UTC [75] LOG:  redo done at 3/1572CC38 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-03 08:03:03.927 UTC [76] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-03 08:03:03.934 UTC [76] LOG:  checkpoint complete: wrote 17 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.002 s, total=0.007 s; sync files=17, longest=0.001 s, average=0.001 s; distance=58 kB, estimate=58 kB; lsn=3/1572E048, redo lsn=3/1572E048
+2026-12-03 08:03:03.939 UTC [1] LOG:  database system is ready to accept connections
