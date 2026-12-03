@@ -15,7 +15,7 @@ docker run -d --name $P-nom -e POSTGRES_PASSWORD="$PGPW" $T >/dev/null; wait_rea
 docker exec $P-nom psql -U postgres -c "CREATE EXTENSION vector; CREATE TABLE items (id int, embedding vector(3)); INSERT INTO items VALUES (1,'[1,2,3]');" >/dev/null
 echo '$ docker inspect mounts:'; docker inspect --format '{{range .Mounts}}{{.Type}} {{.Name}} -> {{.Destination}}{{"\n"}}{{end}}' $P-nom
 anon=$(docker inspect --format '{{range .Mounts}}{{if eq .Type "volume"}}{{.Name}}{{"\n"}}{{end}}{{end}}' $P-nom | head -1)
-[ -n "$anon" ] || { echo 'no anonymous volume found; the test did not run'; docker rm -f $P-nom >/dev/null; exit 1; }
+[ -n "$anon" ] || { echo 'no anonymous volume found; the test did not run'; docker rm -f -v $P-nom >/dev/null; exit 1; }
 docker rm -f $P-nom >/dev/null
 docker run -d --name $P-nom -e POSTGRES_PASSWORD="$PGPW" $T >/dev/null; wait_ready $P-nom
 echo '$ after recreate: SELECT count(*) FROM items'; docker exec $P-nom psql -U postgres -Atc "SELECT count(*) FROM items" 2>&1
@@ -25,10 +25,10 @@ docker rm -f -v $P-nom >/dev/null; docker volume rm -f "$anon" >/dev/null
 echo '== pg17 volume, then change tag to pg18 keeping the same /var/lib/postgresql/data mount =='
 docker run -d --name $P-upg -e POSTGRES_PASSWORD="$PGPW" -v $P-up17:/var/lib/postgresql/data pgvector/pgvector:0.8.7-pg17 >/dev/null; wait_ready $P-upg
 docker exec $P-upg psql -U postgres -c "CREATE EXTENSION vector; CREATE TABLE items (id int, embedding vector(3)); INSERT INTO items VALUES (1,'[1,2,3]');" >/dev/null
-docker rm -f $P-upg >/dev/null
+docker rm -f -v $P-upg >/dev/null
 docker run -d --name $P-upg -e POSTGRES_PASSWORD="$PGPW" -v $P-up17:/var/lib/postgresql/data $T >/dev/null; sleep 8
 docker ps -a --filter name=$P-upg --format '{{.Status}}'; docker logs $P-upg 2>&1 | head -12
-docker rm -f $P-upg >/dev/null
+docker rm -f -v $P-upg >/dev/null
 echo '== same pg17 volume mounted at the NEW path on pg18 =='
 docker run -d --name $P-upg -e POSTGRES_PASSWORD="$PGPW" -v $P-up17:/var/lib/postgresql $T >/dev/null; sleep 8
 docker ps -a --filter name=$P-upg --format '{{.Status}}'; docker logs $P-upg 2>&1 | tail -6

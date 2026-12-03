@@ -4,7 +4,7 @@
 set -u
 . "$(dirname "$0")/common.sh"
 LOG="$WORK/t4-builds.log"; : > "$LOG"
-docker rm -f $P-hn >/dev/null 2>&1
+docker rm -f -v $P-hn >/dev/null 2>&1
 docker run -d --name $P-hn --shm-size=4g -e POSTGRES_PASSWORD="$PGPW" -v $P-hndata:/var/lib/postgresql/data \
   pgvector/pgvector:0.8.7-pg17 -c shared_buffers=1GB -c max_wal_size=8GB >/dev/null
 for i in $(seq 1 60); do docker exec $P-hn pg_isready -U postgres -q 2>/dev/null && break; sleep 1; done; sleep 3
